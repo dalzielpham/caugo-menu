@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thực đơn À La Carte 2026 — Cầu Gỗ Vietnamese Cuisine</title>
+<meta name="description" content="Thực đơn à la carte 2026 của Cầu Gỗ Vietnamese Cuisine — ẩm thực Việt ba miền bên hồ Hoàn Kiếm, Hà Nội.">
+<meta name="theme-color" content="#12100D">
+<meta property="og:type" content="restaurant.menu">
+<meta property="og:title" content="Thực đơn À La Carte 2026 — Cầu Gỗ Vietnamese Cuisine">
+<meta property="og:description" content="Thực đơn à la carte 2026 của Cầu Gỗ Vietnamese Cuisine — ẩm thực Việt ba miền bên hồ Hoàn Kiếm, Hà Nội.">
+<meta property="og:image" content="pages/w1400/01.webp">
+<link rel="preload" as="image" href="pages/w800/01.webp"
+      imagesrcset="pages/w800/01.webp 800w, pages/w1400/01.webp 1400w" imagesizes="(max-width: 940px) 100vw, 900px" fetchpriority="high">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#12100D; --ink-2:#1C1915; --paper:#F2EDE3;
+  --jade:#5C7355; --jade-hi:#6E8865; --line:rgba(242,237,227,.14);
+  --bar:calc(56px + env(safe-area-inset-bottom));
+  --sans:"Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:52px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--jade-hi);outline-offset:3px}
+
+/* ---- thanh tien do doc ---- */
+#bar{position:fixed;inset:0 auto auto 0;height:2px;width:0;background:var(--jade-hi);
+  z-index:60;transition:width .1s linear}
+
+/* ---- header ---- */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
+  padding:10px 16px;background:rgba(18,16,13,.82);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid var(--line)}
+.mark{font-size:15px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.mark span{display:block;font-size:9px;letter-spacing:.24em;opacity:.5;font-weight:400;margin-top:2px}
+#count{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;
+  opacity:.55;white-space:nowrap}
+
+/* ---- dieu huong chuong ---- */
+nav{position:sticky;top:52px;z-index:49;display:flex;gap:6px;overflow-x:auto;
+  padding:8px 16px;background:rgba(18,16,13,.82);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);opacity:.72;transition:opacity .2s,border-color .2s,background .2s}
+nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--jade-hi);background:rgba(110,136,101,.16)}
+
+/* ---- cac trang menu ---- */
+main{max-width:900px;margin:0 auto;padding:0 0 calc(var(--bar) + 24px)}
+.pg{margin:0;background-size:cover;background-position:center;background-color:var(--ink-2)}
+.pg + .pg{margin-top:10px}
+.pg img{display:block;width:100%;height:auto;opacity:0;transition:opacity .45s ease}
+.pg img.on,.pg img[data-eager]{opacity:1}
+@media (min-width:940px){
+  main{padding:20px 0 40px}
+  .pg{border-radius:3px;overflow:hidden}
+  .pg + .pg{margin-top:20px}
+}
+
+/* ---- thanh hanh dong ---- */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:10px;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(18,16,13,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line)}
+.cta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;
+  border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.02em;
+  transition:transform .15s ease,background .2s ease}
+.cta a:active{transform:scale(.975)}
+.book{background:var(--jade);color:#fff}
+.book:hover{background:var(--jade-hi)}
+.msg{border:1px solid rgba(242,237,227,.42);color:var(--paper)}
+.msg:hover{background:rgba(242,237,227,.1)}
+.cta svg{width:17px;height:17px;flex:0 0 auto;fill:currentColor}
+@media (min-width:940px){
+  .cta{left:auto;right:24px;bottom:24px;width:auto;flex-direction:column;padding:0;
+    background:none;backdrop-filter:none;border:0}
+  .cta a{width:172px;height:46px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .msg{background:rgba(18,16,13,.92)}
+  main{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header>
+  <div class="mark">Cầu Gỗ<span>Vietnamese Cuisine</span></div>
+  <div id="count">01 / 37</div>
+</header>
+
+<nav aria-label="Chương mục thực đơn"><a href="#s1">Mở đầu</a><a href="#s3">Signature</a><a href="#s9">Súp</a><a href="#s11">Gỏi</a><a href="#s15">Cuốn</a><a href="#s19">Ăn chơi</a><a href="#s21">Đặc sản vùng miền</a><a href="#s25">Ngon đãi khách</a><a href="#s27">Cơm — Canh</a><a href="#s29">Rau</a><a href="#s30">Canh</a><a href="#s31">Cơm</a><a href="#s32">Lẩu / Um</a><a href="#s34">Gọi thêm</a><a href="#s35">Tráng miệng</a></nav>
+
+<main id="menu">
+<figure class="pg" id="s1" data-page="1" style="background-image:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoUAB4APwF2slOrJySiqAgBYCAJZQDE2BCCvVs0tLkkmeYOKwscAPYNTk96esgNVyN1z+o4UC5r1H1V1RDDE6upl7osgrQvp9mEbpcgSRTCWhDBrDKEkD+jyr8IBhtgGjwv9CqeDRhrxQhow3HMVmRtTjEYKOq9nBotbxtuf+9U/y6E3oWd+uRyeYWDcAAA)"><img src="pages/w800/01.webp" srcset="pages/w800/01.webp 800w, pages/w1400/01.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="eager" fetchpriority="high" decoding="sync" alt="Thực đơn Cầu Gỗ — trang 1"></figure>
+<figure class="pg" data-page="2" style="background-image:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBACdASoUAB4APwF0sVOrJqQiqAgBYCAJQAAdna4Id7L2A371oE/XuAaXM4AA/voZ0v0Qe+4DuPdMqAQVDp9jWpqQ26rbofpiLabOurFuHJwycEoxBWB21ct81lOD9SbFd149HY4Fq5UNZ5ln8vI+q+nw/Ev2DPpm1wLsOs/b3FOpNKokv4pPZjet66q8owoQ7JC1MEX4RyMGzsPw/Bh7FH7GLAAA)"><img src="pages/w800/02.webp" srcset="pages/w800/02.webp 800w, pages/w1400/02.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="eager" fetchpriority="high" decoding="sync" alt="Thực đơn Cầu Gỗ — trang 2"></figure>
+<figure class="pg" id="s3" data-page="3" style="background-image:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAQBgCdASoUAB4APwFoq08rJaOiMAgBYCAJagCxDNoJ/i2T2TAURWZivQvy54z5x8IMJk/NDs8nfuAA/uv/RYk4q9Fu24jAim7oodTlcMZZzOxiz1hBoCRojy5KuT9ZHVj9ZongeTzKOAFx3iqEoIBObPFF75s+sLcTEPc748HpJ4B/3JsOPU+LXd8jBf7R3kSltrINBaNe1kbA1S3dcMfIaWSdv0PpstnifgzpeQ2ExVq8uduY7b1LE2Y199XHOE1vr48B7zP8iXSHxfNAlvn03mZVGseGIc2XcfQCMsY0eYle3tAAAA==)"><img src="pages/w800/03.webp" srcset="pages/w800/03.webp 800w, pages/w1400/03.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 3"></figure>
+<figure class="pg" data-page="4" style="background-image:url(data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACQBQCdASoUAB4APwFsrU8rJiQiMAgBYCAJbAC+d1yruhbs7iPHiLKA03OqWHBpjZU88TJcGgD8ETx90dXKN0BpZIHP+CVhScfdsJ+Ttr+XH671biu0w45tt+6x0p6Z4GoCpThAkrEAJ9xGUf4KLmk/OqTcb99vZcNPdChLp8c3e5sqepvwafPWPjSAuS7pgVDWGautqUm41TbjK9SxIogBvYU7r6PDlsjc81U4lDmrXRn4mbcoODLaL0Av2A74ZeDYrr+AXCHuZM2OAGOHq96B4YyT48A07e+ZBMaC5NvgAA==)"><img src="pages/w800/04.webp" srcset="pages/w800/04.webp 800w, pages/w1400/04.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 4"></figure>
+<figure class="pg" data-page="5" style="background-image:url(data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAAAwBgCdASoUAB4APwFwr1CrJiQisBgIAWAgCWgAuyDKe/huuiBrLMhMhczDXmKB1/NuEuxd6LnuNbcgAP3B9787M+9wNHKHOB/matK6j+1NKjh70eoylIE8zoEcPgcipF6+uGQFP4KaY1i+an1tdcwdfgkqM17wOdopomirQqFboD9Ja0M5yc3+E5swvCRjgwZ/5GQxCAx2roUFRO2To2XhOJJN+LPq/lwMzGkWGyLKUAswyNLFZJtsSfDXCm+VCXwXGpWeSftDUBZUFrabzJnOIYhIE5nbwPj/HflIi6CXaloUIEez8rbZpuS7GTx6wU8GNCwlGDjt7xvz83loXWJyADZ7gAAA)"><img src="pages/w800/05.webp" srcset="pages/w800/05.webp 800w, pages/w1400/05.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 5"></figure>
+<figure class="pg" data-page="6" style="background-image:url(data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAABQBQCdASoUAB4APwFqq06rJiOiMAgBYCAJbACdMyGC+83nwgw6WQC9iVphUgXLXLZqMmAAzjM1UftilpJ0+Ozp8ZpDF86ZxgNIfsn75kR6GVK2I8FVyLAx3w4CXctRLG+7VSVd0ed4yl71ty3i8eg9ft4v+xcUSoHQET8wHZIRpLVW9cNhbMHOMG7dSZ6K0zHb7YSzDnKl8dO6nsyzkKlAYP9PfffVlc2YsfyUmAgVuix+gAlu68+xpHNYalmDXkoH+a8hKwfj0trmtZKaf7LuZJzCxBMYF364fIzJzjnuzagtxf7AS5kXtCTE0jQgAAA=)"><img src="pages/w800/06.webp" srcset="pages/w800/06.webp 800w, pages/w1400/06.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 6"></figure>
+<figure class="pg" data-page="7" style="background-image:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoUAB4APwForE6rJaQiMAgBYCAJaACdM2iCmCnIp/GIi0qghJAStzCNzTWuAMNfKwAAzjLO8lCPbpU363MtGMr8kgjKZcH4USPfkdDz79dYPaJyLpuP/SmVwL6IUj2v1DhbF7XolLtCjXEWCFQX77xt3AsZJBhfRMNPsKO+XnrjM2UeHuiDzZt2qxTWw4f2rVDeDoYSwPfz9aaLY0G4fFpynz5VutSZsRV5jBOyedtTw8N5Pz9Ob90hmQlRHfjiglRKdaWhSx8ilI+R1267dKzjeN5GBGdn8XhlLYFcH+AAAA==)"><img src="pages/w800/07.webp" srcset="pages/w800/07.webp 800w, pages/w1400/07.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 7"></figure>
+<figure class="pg" data-page="8" style="background-image:url(data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAADwBQCdASoUAB4APwFoq08rJaOiMAgBYCAJZgCsL1y4QMYxb7gKulDOmHuEfZ4EIkOpIFb7bEH68ADOO1sU57xor85NoY3jUpW98/I7gW3UVrfayhoQ8XNOUxP2jb9lw4TxfpR9XBQvU41bYPX4PN+YyEJBqIjTl97+4waGBWFRLr9d5ObXfKGqmUaqggCtZ+/0NI4zoJ8Lk9xYDm4eLcV2qehfopZ4kIzUCMJhC3ewclJLTuVx4b5/mHL57Crc7Kbmvh+4xWd03q4C5gcmi8cbc5ox8Y+tl+x9KhnCDj6a7HZOf6CIiGwxgEW83IXHwX7fjK8oYEwJKcEUA1fQz5wA)"><img src="pages/w800/08.webp" srcset="pages/w800/08.webp 800w, pages/w1400/08.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 8"></figure>
+<figure class="pg" id="s9" data-page="9" style="background-image:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAAAQBQCdASoUAB4APwFqrE6rJiQiMAgBYCAJbACdABq0rNGaruTRsxF/VUzjdMEYt3cAAP7p6pAgqC5Dzdj+n4jbXvybGG0HfnZ5GKv9BtQrf8Q4FfqUzmYDmXLsQAnwLXMqZAh767SQqO0dHxKd7iQcm0csuiVYvLZrN7YlTxMtCRMhyaQkNImuy3eiIZ5OdfOYC0AVQfke3gKDEHfoJ6GXlWPUq/nqf7JOn1NM0phhspRrpwUir9oI/xMNseeewW1FaivOgAA=)"><img src="pages/w800/09.webp" srcset="pages/w800/09.webp 800w, pages/w1400/09.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 9"></figure>
+<figure class="pg" data-page="10" style="background-image:url(data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAwBgCdASoUAB4APwFqrE8rJiQiMAgBYCAJagCxHxyENf/kYBKqe7EomzxkcguOIqbb3pdJ+Yda6fgAAP6N8+3aOAG81wUbWyNtw10YWRgVkJQSIhx0T8Xv5gLU0KRy06v698VawQBijU0qiQj5zxb9HNmfLCppH7QH4Hv7QnhiHr9Ld67gWfC24g8qUG7xfs7A2uGn6LTK+gvPxO3wGfdj89VevWL3dBiwWj2R+GWvjs37Qo0ljso5iqen4nNeiMXU4Di0J/Juc63kjJrLlGlNJSLHpnGek9hDZBQZRVQc6H04lqt/HHlCaxHK3zPjgkL9VCBovqTepIFVc0K/yjgA)"><img src="pages/w800/10.webp" srcset="pages/w800/10.webp 800w, pages/w1400/10.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 10"></figure>
+<figure class="pg" id="s11" data-page="11" style="background-image:url(data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAwBgCdASoUAB4APwFqq06rJiOiMAgBYCAJbACdMoSBTtucg4v+DZ/3u41aJjIfvwip6rktFXUbDK0AAP7ukwXpn47cV1RlsJD9CmS49tZLZdsklW3Lc2YXCggS0UWf2fplEQkZ876YwMcI5KCuR23lQpMGXN+pd87vAKXdz6IjRPKiXjrAYexNFUiqO3LlBI52CwcaJZ+cn6BYOHXi6DoDJtnFXs3xOAGqO+KiSPP1Wr65l0S3yR5uNPmq7t6KLQc7KAoc2lzrw7TacgkJ2BaYOiAJNf73uvUp4AAA)"><img src="pages/w800/11.webp" srcset="pages/w800/11.webp 800w, pages/w1400/11.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 11"></figure>
+<figure class="pg" data-page="12" style="background-image:url(data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACwBQCdASoUAB4APwFurU8rJqQiMAgBYCAJZAC1GzBGeCP6MB7PNm/bhoZdLjAfP4dswe1450AA/Cmq9YM7GP8XXI2Ci7rWye01F7TC5sdiFl3+7DkHivPp1Qq1/WP/D4tQvdkNY+ERfo1wrMNEeL3W+xMzwFfVyodk6Oe/3DVlYqc0BYIh5Kvn2RYDgOaZT/rK1cMqkP8wjK8+RF+1kJ0Yhn+yCvQzyQdEfWk6JmI0qLOyr1lrvtOKcbHn3JC/Om7/shn5XiFy+AvVFhImx4suP7rztnnboW2CT8ElkoPGAA==)"><img src="pages/w800/12.webp" srcset="pages/w800/12.webp 800w, pages/w1400/12.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 12"></figure>
+<figure class="pg" data-page="13" style="background-image:url(data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAABQBgCdASoUAB4APwForE8rJaQiMAgBYCAJagCdMtVCmdD1CIGLC0pCDP40HehkyCBTQc1oZSXkD1mIgAD5CN/TDz7FQZuKg7TW+8agtBNLH5+s6+lB4UOpzxyuLfQSkAe1vvXYXPAdb9RJYlsIcUOiwNcC2UN3U3cpGH1NNFwXaZhmiGCTprVJ5pmSOBJ+Yo7KU3zQvWYuX5JtqDFEIhwEKL+dqeq2Fhd/2Ui7J/6E8e/8w3itF8IJ+Ed4P0OBQehWZqnkD2H7VLUrJ5wQgtVJALEudAIUnQ6tivg2N/POuCsYrMv7Aj1aSPCvpevfp1WPNAAA)"><img src="pages/w800/13.webp" srcset="pages/w800/13.webp 800w, pages/w1400/13.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 13"></figure>
+<figure class="pg" data-page="14" style="background-image:url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAADwBQCdASoUAB4APwFoq08rJaOiMAgBYCAJZgCdMoR/crcG7bLDz82xSBCKnAzF4RpPBjdc9B22IADODOOlWKULueaUTnSpQm7TwPfbObkb05JJXRBVOaREiOYbD9OSTyMQ5JlTy06g/6W1pamIiQCzE+PzXXwUQbvDe1oi5ZH7Kbthp53WiUEjC3k0+0pP5+Wu5pLFawMvvuypk3Kd0SWBOA1/CWli03JUB0zjlA3pdWuye9TMDm3ssH34XkAngvo6+9NCM7wDU1BRM2eyCF6RghxqMAD3LiF9GWm+y0H2/IlbqvvESaXOJocnmhd2gpSAAA==)"><img src="pages/w800/14.webp" srcset="pages/w800/14.webp 800w, pages/w1400/14.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 14"></figure>
+<figure class="pg" id="s15" data-page="15" style="background-image:url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASoUAB4APwFsrE6rJiQiMAgBYCAJagDKHYAAwTbbO2bn1mJsLYORp08dbh67JDIAAP7uiM4UkED3DykbHjVrrwmSvTDFmt2EIlEQTiaEChiWdkqMLXqJnkdOBv8a7oiujLSFLj48wpPCAUa7UPRB8uvB+es8aQzcHGbbXqqTS3o3hKtFhyZFa0gW1AY6jBKFetCcPOs5FISCV4MXGZEUpM88+44Dwn63B0ySvv3ru735z8XI4FDXDUGgSu3SGK7zVQrztGHWVEYGDnTgAAA=)"><img src="pages/w800/15.webp" srcset="pages/w800/15.webp 800w, pages/w1400/15.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 15"></figure>
+<figure class="pg" data-page="16" style="background-image:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAAAQBgCdASoUAB4APwFqrE8rJiQiMAgBYCAJZACdL/8Viy4K6fe3mis0dqvnqXz4ZVznJ5CJ5HRiIwAAzjLbs3ozpPO0b/WTd8Wozf529ifUDaUvRi84kxFqcBDmhmGooGg0KMuGx9xIQSkGiLRjs+J71pez8reP7Gxm2QiVmFkEPS2LZVD5+ffGjRyV73XEBFgbNlm9wRXbz9YxGogItsgpBi0DAPd5T0jmtd1qX6Z2Cw3VPTW9PsdfEuqwar890xsFV6YbAhC+ip0KBuUvaLLzsf/W7zgJ6hOjfUqnkfFVMe7H5WCkAAAA)"><img src="pages/w800/16.webp" srcset="pages/w800/16.webp 800w, pages/w1400/16.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 16"></figure>
+<figure class="pg" data-page="17" style="background-image:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAAAwBgCdASoUAB4APwFwrlCrJqQisBgIAWAgCWgAnTMwRq+evGrLlXf71H7Wenae4jC0qKNSFqFvFacgAP5zQPUaxmn1EOeTFubLlrzxMzHR79peiMBS8gYBl7yXoJjHsx71e4am6iFac93aDJll4VpFK3+9u/1+2YeKdGcEOHVaEbDn1TaxjxYYX9g1sPo0yyV/6VTXP338ILk3wGP5wOd9aA0nQZ8OEyPTwvD9jx5cVjRhdkh2lLXYJrmx6tYfUGF27+imb5JYmqXswQZWhpJ15oPMfiySOAFpB6vdi+fVfxWy6QR3CoAA)"><img src="pages/w800/17.webp" srcset="pages/w800/17.webp 800w, pages/w1400/17.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 17"></figure>
+<figure class="pg" data-page="18" style="background-image:url(data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAABQBwCdASoUAB4APwForE8rJaQiMAgBYCAJaACdMoSCv+fwPtGNvVFsHN905+dDpq+xtjz1cHlccoQ39X2263XldbrgAPwpSciw8pbGWODJOw++G5HAwvfIWK7k/TGNVVBlzPMFVCv8+IEtksdT9TKdrIcrTny6iOomN4VbHEwHcO/09b+5chjH4mXAuHlL5uoll8HbZQPDfLS0HVGGzucMxbbxQPiAelloxEYI8C/a8Rgon4EbS/9CCU8wWi7lDWnGoJuSEq+p88xkdaeatYBdo0DzZznsS6sV6EhVAlV0AmLDTziVb5ezVaV+dQaNJa8R2tg7Y2L42Brju2R2m2J9mQbtZ0i8P9v0pjBSWCkYPW1DZkzj+tAHe66AAA==)"><img src="pages/w800/18.webp" srcset="pages/w800/18.webp 800w, pages/w1400/18.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 18"></figure>
+<figure class="pg" id="s19" data-page="19" style="background-image:url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADwBACdASoUAB4APwFurk8rJqQiMAgBYCAJagDCgYy83BlMwRRGkaw/EgKfSlU74qQA/uPp99LBXcvsSyBiGfl1zH7UZq2IG/nfn6FlAeg8pBY4KthjkmbnSivIVEzVPGVzyEn9G9sUnIsjNZ+eRCx2R7ZorwPI10r0UsWxrjbyNpFbF9lZagLu8ssIjaLUc87UrNJ9XerkqB/IHeXIjhM7W7a8ITL9Af2iAqCQp32w6lShHTJs1o0AFyklviH0dCDKwUKYdZxj6avjmjRHO5cPn9XQCmoDQAA=)"><img src="pages/w800/19.webp" srcset="pages/w800/19.webp 800w, pages/w1400/19.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 19"></figure>
+<figure class="pg" data-page="20" style="background-image:url(data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAAAwBgCdASoUAB4APwFurU8rJqQiMAgBYCAJZACw7dwLgddpUfI0ZhnXZUcVCh5vq9HZ2o7lJ4EDMrMAAPzl5bgGbnFnyst3xIumuZezn7bg+vE2zTEeDSgyck0zqYATza237HfbtufK+zCoDi7xcZdiuiV77c1tvz17YwC2kNni1TSlz47QrP+xZ+sBzP+fWfS+WsERb0rvxU6q7EDRU9cJ941J6BTFEeccrrQQZQQBxwBOhEnwKIDhsFUJ3Dz+gC4STlP4pMqspVzwqSTyD66DCuRfUcO6jeEW09+GkGoNGrWV0kDltIo9qdbGCQ3/Z1jqAb0VKKQvRDnPs4fenD9zJDS2aU5VJwAAAA==)"><img src="pages/w800/20.webp" srcset="pages/w800/20.webp 800w, pages/w1400/20.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 20"></figure>
+<figure class="pg" id="s21" data-page="21" style="background-image:url(data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAABwBQCdASoUAB4APwFoqk8rJaOiMAgBYCAJagDG9B6LOhWeGDK2W+Ng6HDsobAPhHFM3jkIAP7NotNIMEzwqDmkJblGsj3m+p1N0PtV/2FQHZ11PpC11URJ+HiUXbr7i7NtleyXOmied++vsAdYUt6vliVVXX8vPhgCtJPDG+NZZsiTeTZQ1Uw1jX0qO3b8DkOLeFsrs6BVycxs2ccaIUAYb/SiL69L0oMniklhY5AKPXIPp7k8+Nx/Itl7fX96fxOXaxY9WFeYi7nSGC+Mr7zYM0I84ew0ea3qAAAA)"><img src="pages/w800/21.webp" srcset="pages/w800/21.webp 800w, pages/w1400/21.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 21"></figure>
+<figure class="pg" data-page="22" style="background-image:url(data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAAAQBgCdASoUAB4APwForE6rJaQiMAgBYCAJZgC0+f/t0A2XR2kLD+XvouZQWd0T1T5XSBGbyhfSpQAA/cH3v2jJ3YiGQLS7wR6VBY4xT/0yB0yAqyTP9vIX5Fs1EJx0lj9pG2RStrJ3dA7Pj7Q+rEbgOlzaHQJ7sultWhnWD72Y+baxSGQ4fq1HI1zufz3izQ9QYWHndo+4LXeOxn0w6nc/29DDRIA6lkv7xXTfNeaoUp6t+tPPtoLqWLbvegOJJuVxcSRnoxNY9gXADMWkLqZplG+cmKulLqk1KGFn8WLJQJhtJPmEaPtew37FrOh3A/YfrcrZktCr7yXlhDkHc1aa7GF6gc5G9kDmPjvhtbH3BKLQkAA=)"><img src="pages/w800/22.webp" srcset="pages/w800/22.webp 800w, pages/w1400/22.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 22"></figure>
+<figure class="pg" data-page="23" style="background-image:url(data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAACwBQCdASoUAB4APwFurU6rJqQiMAgBYCAJYgCdMxgDTp5sb+aY3tt4vr6+iPH3LeeJhrUTBgAA/bs0NgzsewtDYuBGP2kZN/LNz5mxmGy0ioHq5ZdDIVIrZ9Gs5sfD+uoBX6UfhEj3qqfm+GADpFl35ZsU0JchILp+TJqdxN/3TdJvep/Cnh4K71FUFR7nuv7hFzCYKc1XlbRd/vYUV30O1P3JyJGDP2OfVzenQszV9ivFQBoiOywJRwsR/7Llv10q72DKiEwc6qulFZ0i4B+/wpG3RP9wHf5a9ILnKvQ9XXfjBFU8kBDHfJ/elW+mCYDnH7N7sXYaLl04RZ8yGYvUbEeYAA==)"><img src="pages/w800/23.webp" srcset="pages/w800/23.webp 800w, pages/w1400/23.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 23"></figure>
+<figure class="pg" data-page="24" style="background-image:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBACdASoUAB4APwF2slOrJySiqAgBYCAJQBYdghvSWOu6UqDXgWBQeX/8oB9gFGAAzgnF+nuLJAvlf/w44QNjkRwU9eaGv9qob2EwRhGu13GwNpWtDOvoHdvWAYG762EUnaaRY9byvZCCmGi579eDpYz6UUhXElx/LWZdxRGfAyN/pNZ0cq1owYy0AiybsE8HDLAeIbTGX5YiQblypdekmDQmEOtDBN+X16TtF0f+TwGlAeF9UAAA)"><img src="pages/w800/24.webp" srcset="pages/w800/24.webp 800w, pages/w1400/24.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 24"></figure>
+<figure class="pg" id="s25" data-page="25" style="background-image:url(data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwBQCdASoUAB4APwForE8rJaQiMAgBYCAJbACdMxg6gA5VZ9oaxzLV54e7qu6kUwY0SpQGAP7py9woCQQIaqccokZn4RVTvJGJs/IvePVj3qGgy58e706nGgzpKNPxJH5uMkffEfMKkNtR6SU9zu2MKVIjFjr3awMxMLw8oQ2IqWkscYNlEO9mcji96l2mTTrKxI9Qh970dJ4UX01jqs5levguKp3bSooCtrqZbERyNeKC7aWldxTKIG3Mvpnhmz0j8U8VxeP6LIyAvAMBENzYQAAAAA==)"><img src="pages/w800/25.webp" srcset="pages/w800/25.webp 800w, pages/w1400/25.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 25"></figure>
+<figure class="pg" data-page="26" style="background-image:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoUAB4APwFysFIrJqSiqAqpYCAJQBWAAe0A/7hLG6NNV+U+LEjSceutXMNAAP7sD1G2p1oZx6LW3271iPwgCe+BSLZTzXo4LmeX/+UodN/rL7Al3wxRC2YPl4jbRR7/PDBbBDsDeS9PSPHuVIcD334RBuNMUsX40CL5MNHOUFrUeSPxN4H49PRPRSxx513s5ck7kcZJpTCtRIiv+zMJY+5QAAA=)"><img src="pages/w800/26.webp" srcset="pages/w800/26.webp 800w, pages/w1400/26.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 26"></figure>
+<figure class="pg" id="s27" data-page="27" style="background-image:url(data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAwBQCdASoUAB4APwFqrE8rJiQiMAgBYCAJbAC7BbABnS5Qw/nOGw92jz6Ksu70kASuAAD+8NQCL4Y9tG1ngyj2KYij2/1JuufC93nM6rJNZs6P1PGIh4ltdd4QTmvKQPDVGbHNKxksk2qOXu/zLdDtYRbw/uJ2+R2tu/zQKrFK+k4AbHGWwBuQIwNxZMM4Ri9X/uE2H3Fb6zE/lVV/NNuYcdc+1kjurMMkbS3+nlIeSY1Vwv8mXNyyTpMXAuwgyeA+1aY5EC3sLiNuAkbkDbsXW8WYtWVjcU4AAA==)"><img src="pages/w800/27.webp" srcset="pages/w800/27.webp 800w, pages/w1400/27.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 27"></figure>
+<figure class="pg" data-page="28" style="background-image:url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAADQBQCdASoUAB4APwF0rlKrJqOiqAqpYCAJYgCdMuIulCFwlsoluJuqM7yhrQkqLGHxU+lXcpKAAP7ZXHv4A16KhHTbCrpg9Jt4d2p31e336iHfuNUypJwnUORE+i1SXcWfeY3d9jfBwuBkRWRL1qNTDmopCR1LLbwtiallA/L20WawNwdrjsChzQgrqnfMWWojZN2VeGSYsD0JV8h1BQM7F3IypeKfP65hgiujx7gjhozQmtE9vAEUtFWPXiRl37YOBwRE/N/NqG28QmgbWNIAAAA=)"><img src="pages/w800/28.webp" srcset="pages/w800/28.webp 800w, pages/w1400/28.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 28"></figure>
+<figure class="pg" id="s29" data-page="29" style="background-image:url(data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAADQBQCdASoUAB4APwFwr1CrJiQisBgIAWAgCWwAnTLQhnK/0v+AaW1aMyF50SOUpVj39xMdo+hwAP7NgTEc24UjfewgkWkwClZVV4Rd6G8Tt97euf20uvjXW2sTY9XBipMUrU+qWsbyvDEyG7I6Q4+F2B84TeCf9eX6ltiOb65PdRumaG7RJROhsKkyFtMSrRDFkO3aYFxyHD8xm2R2z1iyjvWZS1J5udoMOeL8j5tKdm133xJ2NxWC9jcasNsz3TMmetpKO7JnmYscWoaNZp+RVbFEA+svNcmbPGMPwogAAA==)"><img src="pages/w800/29.webp" srcset="pages/w800/29.webp 800w, pages/w1400/29.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 29"></figure>
+<figure class="pg" id="s30" data-page="30" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAADwBQCdASoUAB4APwForE6rJaQiMAgBYCAJZACdM09wwCSDPFqEcwYN+OWSUERt/2nagGQ2puK04AD+6NmQlx9cCh0GUlhcHu/ZMJ8FzPl1DQARCr+kBnsK+XSNShOgHylbcijeV1TwjvyzsvEXdYKB4o96AoC6/YpqfRh43oEEJNlQsVFVZJsCA11d2JkcB5Kxy4qmfSAGwDgDLL5HK/GUFonrgrYhs7aLYzYyQmKgFhp1AtzCS3FnZ//Sw73cD7H+khfhvbrFsdH6l2nn4gAA)"><img src="pages/w800/30.webp" srcset="pages/w800/30.webp 800w, pages/w1400/30.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 30"></figure>
+<figure class="pg" id="s31" data-page="31" style="background-image:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAABwBgCdASoUAB4APwFyrlCrJyQisBgIAWAgCWwAnTKEcCcYqtc/+peAXX6UPPMQ6hFlgSohu8qrN6nN+aQA/uyD6JZ5pnHhr6/UjrHttU6EdcAWl0J794FZj6zUkjPhTIrlrH+AdQroaFNS9eqcUA7ehsK5NTDKSEdjvIt9k3l+X/bYToKGRvXwU8vKnsoMOGK8qPeW1usMPdfPjZxQ62lqm+zV3M0YgnpD93Sjj9TyCH4r2UA8RynLpcwJXbpL+vrdJZ4zt+xtfSAY/3QqpReQKW7ShbuUx24vR/ps3wkfPgW27ugAAA==)"><img src="pages/w800/31.webp" srcset="pages/w800/31.webp 800w, pages/w1400/31.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 31"></figure>
+<figure class="pg" id="s32" data-page="32" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABwBQCdASoUAB4APwFqrE6rJiQiMAgBYCAJZACdM1jz50kpvZLmMipYIrLUE6To900I7cTgAP68citZiBmMjDbWU/t8QmEpeM88i2zPX1V4RgAZzZEGWza0g4lkZxpFPnI2vupMDuacVQH4dhwdAVEFJabIt1Zg65ApOUXWNm8MLqBwLZ6LdDqYN30iarunSzAwJsIJQ+xjSdd0w02DyK34G6MHYXiM6kqJO5jFcaHY1nYPXCOx424BtOZZ3KTfJMfvqDbLgkhtRbg+CQmAAAAA)"><img src="pages/w800/32.webp" srcset="pages/w800/32.webp 800w, pages/w1400/32.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 32"></figure>
+<figure class="pg" data-page="33" style="background-image:url(data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAADwBQCdASoUAB4APwFqsFGrJaSisBgIAWAgCWIAtOmMWG+2k73aTBJyslgCNNHzGgG5acbA7/vwMAD8KaocMQlnyEpO3wK4PgM/EdbeYpqFxxYeCWpmE9SWMAJTAd/GmNniXIJQHow8LR8y/FLWDvQSGVXgzhvwnbuJELVJBwIkQ+1iHreMqtZbaiRhMZ/rrfVdgdHRucFvc7OafUSdjdrNaV1b62x14aOi8Oe5a50nozb+Wu2c57zFKNoiuWmjgt8a52ApGbcLvluFmntnSdHPV51C6/a40smBfolsEbokVH20uyuNm79TbWAjGVn3BCNYhz6v2kck1wpTl+GdQAAA)"><img src="pages/w800/33.webp" srcset="pages/w800/33.webp 800w, pages/w1400/33.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 33"></figure>
+<figure class="pg" id="s34" data-page="34" style="background-image:url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoUAB4APwF2slOrJyQiqAgBYCAJQBhQAX6QGarLAOlbhfn5QDO62/7wFqAA/t0LBZ2TZXXYsQbHopKkcn1IPQGEwp1I61GPFGtJbQNV2GT3ijOf+oJipjftN4dHOdLy1H8R1Fj1p3534KvLwddUra4Hrnn8HcvKgCOvxa53t9M3Vpwv6L+4i7CUHtcGak6yPr86SynhVhRgQXt5RxBdmAAA)"><img src="pages/w800/34.webp" srcset="pages/w800/34.webp 800w, pages/w1400/34.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 34"></figure>
+<figure class="pg" id="s35" data-page="35" style="background-image:url(data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABwBQCdASoUAB4APwFsrlErJaQisBgIAWAgCWQACwAEtb+AnoEdVsRr7SX0eyc/FfhaZ2i0AP7xUNTgrYVqlYRRjgluIPRbJnyU3nyfylUPTXWo/Jv4D4/oH4bYfttWkogabjS7ib3udPHtCf2n6r2TMaRyhGqiZcIzYdyaXktKWZrYQwHTVjfZWtvKS37t/hnwb2sCwAAg82h2vF/jfJa36veFRM0yvMfR4E/1/kxyq/Fwgdlm2pzdGc8zXthp2FhTZJB3sc56KvJAZwyFAAAA)"><img src="pages/w800/35.webp" srcset="pages/w800/35.webp 800w, pages/w1400/35.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 35"></figure>
+<figure class="pg" data-page="36" style="background-image:url(data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAAAwBgCdASoUAB4APwFyr1CrJyQisBgIAWAgCWIArAJsB10iHu+wRSGFL5wbyeLZLC9GOTQu+dIAnn34AP5Lhutr6W6Q/u6eo/0b/lfdXDbnI5tkNW7V2xA7r1QIoUM0JtTFIx3QSLrL9S3Y9SuLdFBAdYdrzib2GBZkkrmf0HxYSMhfMddDhi5NhWRL8E6KVZ+DZtaPX9c35hTy+cIBYOAOUxppX014w/siwLBwebztNKnHyNYKm3eIb6Gmy9KsIZz2n2SwVjcEjtQR86wL/pL1VdpoTMrASVkJNnN7EPevuZelH05hEq+PdPvwm+NPqW2CgFIuuLSN6+i4AAA=)"><img src="pages/w800/36.webp" srcset="pages/w800/36.webp 800w, pages/w1400/36.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="2099" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 36"></figure>
+<figure class="pg" data-page="37" style="background-image:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoUAAkAPwFqrU8rJiQiMAgBYCAJYwC7ACIZqcu/+rE/1hcAAPlRTsx8VrG5YdBi3FrZ+86g/6AMJgUVk/D2ofXBF0xkhQG3ORzpAPNBuXq9FlTNPIE4YHdO8LrYk+h7PZe3jhRXHDLi5fAA)"><img src="pages/w800/37.webp" srcset="pages/w800/37.webp 800w, pages/w1400/37.webp 1400w" sizes="(max-width: 940px) 100vw, 900px" width="1400" height="625" loading="lazy" decoding="async" alt="Thực đơn Cầu Gỗ — trang 37"></figure>
+</main>
+
+<div class="cta">
+  <a class="book" href="tel:+84838332688" aria-label="Gọi đặt bàn 0838 332 688">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Đặt bàn
+  </a>
+  <a class="msg" href="https://m.me/265621643615001" target="_blank" rel="noopener" aria-label="Nhắn tin qua Messenger">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.3 2 2 6.2 2 11.8c0 3 1.3 5.6 3.5 7.4v3.6l3.2-1.8c.9.3 1.8.4 2.8.4 5.7 0 10-4.2 10-9.8S17.7 2 12 2zm1 13.2-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>
+    Nhắn tin
+  </a>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar'),count=document.getElementById('count'),
+      total=37,pages=document.querySelectorAll('.pg'),cur=0,tick=false;
+
+  // hien anh muot khi tai xong, khong nhay layout
+  document.querySelectorAll('.pg img').forEach(function(img){
+    if(img.complete) img.classList.add('on');
+    else img.addEventListener('load',function(){img.classList.add('on')},{once:true});
+  });
+
+  // dem trang dang xem
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var n=+e.target.dataset.page;
+          if(n!==cur){cur=n;count.textContent=String(n).padStart(2,'0')+' / '+total;}
+        }
+      });
+    },{rootMargin:'-45% 0px -45% 0px'});
+    pages.forEach(function(p){io.observe(p)});
+  }
+
+  // thanh tien do
+  function draw(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';
+    tick=false;
+  }
+  addEventListener('scroll',function(){
+    if(!tick){requestAnimationFrame(draw);tick=true;}
+  },{passive:true});
+  draw();
+})();
+</script>
+</body>
+</html>
