@@ -25,11 +25,26 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC_PDF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "source", "menu.pdf")
-PAGES_DIR = os.path.join(ROOT, "pages")
+PAGES_URL = "pages-v2"   # doi ten moi khi thay menu lon, de cat cache cu
+PAGES_DIR = os.path.join(ROOT, PAGES_URL)
 SECTIONS_FILE = os.path.join(ROOT, "sections.json")
 OUT_HTML = os.path.join(ROOT, "index.html")
 
 # --- Cau hinh chat luong -------------------------------------------------
+# Cac trang KHONG dua len web (so trang trong file PDF, bat dau tu 1).
+# Vi du trang dan in thu, trang trang, trang noi bo.
+SKIP_PAGES = [37]
+
+# Anh bia ghep them, nam ngoai file PDF. Duong dan tuong doi voi thu muc nay.
+# De None neu khong dung.
+COVER_FRONT = "covers/cover-front.png"   # chen truoc trang 1
+COVER_BACK = "covers/cover-back.png"     # chen sau trang cuoi
+
+# Cat vien: anh xuat tu phan mem thiet ke hay co 1px ban trong suot o
+# canh phai va canh duoi. Khong cat se thanh vach trang mo.
+CROP_RIGHT_PX = 1
+CROP_BOTTOM_PX = 1
+
 RENDER_DPI = 150      # do phan giai raster goc; 150 la du cho man hinh retina o 900px
 WIDTHS = [800, 1400]  # 800 cho dien thoai, 1400 cho desktop/retina
 QUALITY = {800: 72, 1400: 76}
@@ -39,6 +54,8 @@ LQIP_WIDTH = 20       # anh mo sieu nho nhung inline base64 lam placeholder
 BRAND = "Cầu Gỗ"
 BRAND_SUB = "Vietnamese Cuisine"
 PHONE_DISPLAY = "0838 332 688"
+ADDRESS = "Tầng 4-5-6-7, số 9 Đinh Tiên Hoàng (hoặc 73 Cầu Gỗ), P. Hoàn Kiếm, Hà Nội"
+EMAIL = "reservation@cgglobal.com.vn"
 PHONE_TEL = "+84838332688"
 MESSENGER = "https://m.me/265621643615001"
 SITE_TITLE = "Thực đơn À La Carte 2026 — Cầu Gỗ Vietnamese Cuisine"
@@ -58,8 +75,37 @@ def render_pages(pdf_path, workdir):
     files = sorted(glob.glob(os.path.join(workdir, "p-*.png")))
     if not files:
         sys.exit("Không raster được trang nào. Kiểm tra lại đường dẫn PDF.")
-    print(f"  {len(files)} trang.")
+    print(f"  {len(files)} trang trong PDF.")
+    if SKIP_PAGES:
+        files = [f for i, f in enumerate(files, start=1) if i not in SKIP_PAGES]
+        print(f"  Bỏ qua trang: {', '.join(map(str, SKIP_PAGES))} → còn {len(files)} trang.")
+
+    for label, rel, where in (("bìa trước", COVER_FRONT, 0), ("bìa sau", COVER_BACK, None)):
+        if not rel:
+            continue
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            sys.exit(f"Không thấy ảnh {label}: {path}")
+        files.insert(0, path) if where == 0 else files.append(path)
+        print(f"  Ghép {label}: {os.path.basename(path)}")
+
+    print(f"  Tổng cộng {len(files)} trang.")
     return files
+
+
+def flatten(path):
+    """Mo anh, bo kenh alpha tren nen trang, cat vien loi export."""
+    im = Image.open(path)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    else:
+        im = im.convert("RGB")
+    if CROP_RIGHT_PX or CROP_BOTTOM_PX:
+        im = im.crop((0, 0, im.width - CROP_RIGHT_PX, im.height - CROP_BOTTOM_PX))
+    return im
 
 
 def lqip(im):
@@ -80,7 +126,7 @@ def build_images(files):
     meta, total = [], {w: 0 for w in WIDTHS}
     for i, f in enumerate(files, start=1):
         num = f"{i:02d}"
-        im = Image.open(f).convert("RGB")
+        im = flatten(f)
         for w in WIDTHS:
             h = round(im.height * w / im.width)
             out = os.path.join(PAGES_DIR, f"w{w}", f"{num}.webp")
@@ -113,7 +159,7 @@ def esc(s):
 
 
 def build_html(meta, sections):
-    srcset = lambda n: f"pages/w800/{n}.webp 800w, pages/w1400/{n}.webp 1400w"
+    srcset = lambda n: f"{PAGES_URL}/w800/{n}.webp 800w, {PAGES_URL}/w1400/{n}.webp 1400w"
     sizes = "(max-width: 940px) 100vw, 900px"
 
     figures = []
@@ -130,7 +176,7 @@ def build_html(meta, sections):
         figures.append(
             f'<figure class="pg"{anchor} data-page="{i}" '
             f'style="background-image:url({p["lqip"]})">'
-            f'<img src="pages/w800/{n}.webp" srcset="{srcset(n)}" sizes="{sizes}" '
+            f'<img src="{PAGES_URL}/w800/{n}.webp" srcset="{srcset(n)}" sizes="{sizes}" '
             f'width="{p["w"]}" height="{p["h"]}" {attrs} '
             f'alt="Thực đơn Cầu Gỗ — trang {i}"></figure>'
         )
@@ -144,8 +190,9 @@ def build_html(meta, sections):
     return TEMPLATE.format(
         title=esc(SITE_TITLE), desc=esc(SITE_DESC), brand=esc(BRAND),
         brand_sub=esc(BRAND_SUB), phone_display=esc(PHONE_DISPLAY),
+        address=esc(ADDRESS), email=esc(EMAIL),
         phone_tel=PHONE_TEL, messenger=MESSENGER, total=len(meta),
-        first=first, srcset_first=srcset(first), sizes=sizes,
+        first=first, srcset_first=srcset(first), sizes=sizes, pages_url=PAGES_URL,
         figures="\n".join(figures), nav=nav,
     )
 
@@ -161,8 +208,8 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:type" content="restaurant.menu">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="pages/w1400/{first}.webp">
-<link rel="preload" as="image" href="pages/w800/{first}.webp"
+<meta property="og:image" content="{pages_url}/w1400/{first}.webp">
+<link rel="preload" as="image" href="{pages_url}/w800/{first}.webp"
       imagesrcset="{srcset_first}" imagesizes="{sizes}" fetchpriority="high">
 <style>
 *,*::before,*::after{{box-sizing:border-box}}
@@ -215,6 +262,12 @@ main{{max-width:900px;margin:0 auto;padding:0 0 calc(var(--bar) + 24px)}}
 }}
 
 /* ---- thanh hanh dong ---- */
+footer{{max-width:900px;margin:0 auto;padding:26px 20px 8px;text-align:center;
+  font-size:12.5px;line-height:1.9;opacity:.6}}
+footer strong{{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--jade-hi);opacity:.95;margin-bottom:7px}}
+footer a{{border-bottom:1px solid var(--line)}}
+
 .cta{{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:10px;
   padding:8px 14px calc(8px + env(safe-area-inset-bottom));
   background:rgba(18,16,13,.9);
@@ -255,6 +308,12 @@ main{{max-width:900px;margin:0 auto;padding:0 0 calc(var(--bar) + 24px)}}
 <main id="menu">
 {figures}
 </main>
+
+<footer>
+  <strong>{brand} {brand_sub}</strong>
+  {address}<br>
+  <a href="mailto:{email}">{email}</a> · <a href="tel:{phone_tel}">{phone_display}</a>
+</footer>
 
 <div class="cta">
   <a class="book" href="tel:{phone_tel}" aria-label="Gọi đặt bàn {phone_display}">
